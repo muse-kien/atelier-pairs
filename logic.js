@@ -1,3 +1,14 @@
+/* atelier-pairs — pure logic. Shared by the browser UI (classic script, exposes window.AtelierPairs) and the Node tests (CommonJS require). No dependencies. */
+(function (root, factory) {
+  var api = factory();
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = api;
+  } else {
+    root.AtelierPairs = api;
+  }
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
 /**
  * atelier-pairs — pure game logic for the memory-card matching game.
  *
@@ -7,7 +18,7 @@
  */
 
 /** Geometric glyph ids available for decks (12 distinct glyphs). */
-export const GLYPH_IDS = [
+const GLYPH_IDS = [
   'circle',
   'square',
   'triangle',
@@ -23,13 +34,13 @@ export const GLYPH_IDS = [
 ];
 
 /** Mismatch reveal delay (ms) the UI honours while input is locked. */
-export const MISMATCH_DELAY_MS = 650;
+const MISMATCH_DELAY_MS = 650;
 
 /**
  * Deterministic PRNG (mulberry32). Same seed -> same sequence, so an
  * identical board can be replayed or unit-tested reliably.
  */
-export function mulberry32(seed) {
+function mulberry32(seed) {
   let a = seed >>> 0;
   return function next() {
     a |= 0;
@@ -47,7 +58,7 @@ export function mulberry32(seed) {
  * @param {number} [seed] when provided, the shuffle is deterministic
  * @returns {object} game state
  */
-export function createDeck(pairCount, seed) {
+function createDeck(pairCount, seed) {
   if (!Number.isInteger(pairCount) || pairCount < 1 || pairCount > GLYPH_IDS.length) {
     throw new RangeError(`pairCount must be an integer between 1 and ${GLYPH_IDS.length}`);
   }
@@ -89,7 +100,7 @@ export function createDeck(pairCount, seed) {
  * @param {string} cardId
  * @returns {object} new game state (input is never mutated)
  */
-export function flipCard(gameState, cardId) {
+function flipCard(gameState, cardId) {
   const card = gameState.deck.find((c) => c.id === cardId);
   if (!card) return gameState;
   if (card.state !== 'hidden') return gameState;
@@ -136,7 +147,7 @@ export function flipCard(gameState, cardId) {
  * @param {object} gameState
  * @returns {object} new game state
  */
-export function resolveMismatch(gameState) {
+function resolveMismatch(gameState) {
   if (gameState.pending.length !== 2) return gameState;
   const pendingSet = new Set(gameState.pending);
   return {
@@ -161,7 +172,7 @@ export function resolveMismatch(gameState) {
  * @param {{moves:number, pairCount:number, elapsedSec:number, maxStreak:number}} input
  * @returns {{score:number, stars:1|2|3}} score 0–100, stars 1–3
  */
-export function calculateScore({ moves, pairCount, elapsedSec, maxStreak }) {
+function calculateScore({ moves, pairCount, elapsedSec, maxStreak }) {
   const safeMoves = Math.max(moves, pairCount);
   const moveEfficiency = pairCount / safeMoves; // 1.0 for perfect play
   const parSec = pairCount * 12;
@@ -180,12 +191,12 @@ export function calculateScore({ moves, pairCount, elapsedSec, maxStreak }) {
  * @param {object} gameState
  * @returns {boolean}
  */
-export function isGameComplete(gameState) {
+function isGameComplete(gameState) {
   return gameState.deck.length > 0 && gameState.deck.every((c) => c.state === 'matched');
 }
 
 /** Format seconds as mm:ss. */
-export function formatMMSS(totalSec) {
+function formatMMSS(totalSec) {
   const s = Math.max(0, Math.floor(totalSec));
   return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
 }
@@ -199,9 +210,12 @@ export function formatMMSS(totalSec) {
  * @param {{moves:number, seconds:number}} next
  * @returns {{moves:number, seconds:number}}
  */
-export function betterRecord(prev, next) {
+function betterRecord(prev, next) {
   if (!prev) return next;
   if (next.moves < prev.moves) return next;
   if (next.moves > prev.moves) return prev;
   return next.seconds < prev.seconds ? next : prev;
 }
+
+  return { GLYPH_IDS, MISMATCH_DELAY_MS, mulberry32, createDeck, flipCard, resolveMismatch, calculateScore, isGameComplete, formatMMSS, betterRecord };
+});

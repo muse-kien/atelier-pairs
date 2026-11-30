@@ -1,13 +1,4 @@
-import {
-  createDeck,
-  flipCard,
-  resolveMismatch,
-  calculateScore,
-  isGameComplete,
-  formatMMSS,
-  betterRecord,
-  MISMATCH_DELAY_MS,
-} from './logic.js';
+const { createDeck, flipCard, resolveMismatch, calculateScore, isGameComplete, formatMMSS, betterRecord, MISMATCH_DELAY_MS } = window.AtelierPairs;
 
 /* 12 crisp monochrome geometric glyphs, drawn as inline SVG. */
 const GLYPHS = {

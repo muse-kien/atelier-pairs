@@ -1,14 +1,6 @@
-import {
-  createDeck,
-  flipCard,
-  resolveMismatch,
-  calculateScore,
-  isGameComplete,
-  formatMMSS,
-  betterRecord,
-  MISMATCH_DELAY_MS,
-  GLYPH_IDS,
-} from './logic.js';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+const { createDeck, flipCard, resolveMismatch, calculateScore, isGameComplete, formatMMSS, betterRecord, MISMATCH_DELAY_MS, GLYPH_IDS } = require('./logic.js');
 import assert from 'node:assert/strict';
 
 let passed = 0;
