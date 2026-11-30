@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atelier Pairs — Memory Card Matching Game</title>
+  <meta name="description" content="Tactile offline memory-card matching game with geometric vector glyphs, difficulty tiers, and move-efficiency scoring.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+    <header class="page-header">
+      <p class="crumbs">Atelier / Games</p>
+      <h1>Atelier Pairs</h1>
+      <p>Flip two cards. Match every pair with as few moves as you can.</p>
+    </header>
+
+    <div class="control-bar" role="group" aria-label="Game controls">
+      <div class="difficulty-tabs" role="group" aria-label="Board size">
+        <button type="button" data-pairs="6" aria-pressed="false">4×3 · 6 pairs</button>
+        <button type="button" data-pairs="8" aria-pressed="true">4×4 · 8 pairs</button>
+        <button type="button" data-pairs="12" aria-pressed="false">6×4 · 12 pairs</button>
+      </div>
+      <button type="button" class="btn" id="new-game">New game</button>
+    </div>
+
+    <section class="hud" aria-label="Game status">
+      <div class="stat"><span class="label">Time</span><span class="value" id="hud-time">00:00</span></div>
+      <div class="stat"><span class="label">Moves</span><span class="value" id="hud-moves">0</span></div>
+      <div class="stat"><span class="label">Combo</span><span class="value" id="hud-streak">×0</span></div>
+      <div class="stat"><span class="label">Matched</span><span class="value" id="hud-progress">0 / 8</span></div>
+    </section>
+
+    <p class="best-line" id="best-line">No best record yet for this board size.</p>
+
+    <ul class="board cols-4" id="board" aria-label="Memory board"></ul>
+
+    <p class="hint">Keyboard: Arrow keys move between cards · Enter or Space flips a card.</p>
+    <p class="sr-only" aria-live="polite" id="announcer"></p>
+  </main>
+
+  <div class="modal-backdrop" id="victory" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="victory-title">
+      <h2 id="victory-title">Board complete</h2>
+      <p class="stars" id="victory-stars" aria-label="Star rating"></p>
+      <dl>
+        <div><dt>Score</dt><dd id="victory-score">–</dd></div>
+        <div><dt>Moves</dt><dd id="victory-moves">–</dd></div>
+        <div><dt>Time</dt><dd id="victory-time">–</dd></div>
+        <div><dt>Best combo</dt><dd id="victory-streak">–</dd></div>
+      </dl>
+      <p class="new-best" id="victory-best" hidden>New best for this board size.</p>
+      <button type="button" class="btn" id="play-again">Play again</button>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
